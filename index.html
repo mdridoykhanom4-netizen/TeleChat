@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeleChat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="toast"></div>
+
+<!-- AUTH -->
+<section id="auth">
+  <div class="card">
+    <div class="logo">✈</div>
+    <h1>TeleChat</h1>
+    <div class="seg"><button id="tLogin" class="on">Login</button><button id="tSignup">Sign Up</button></div>
+
+    <form id="fLogin">
+      <input id="lPhone" type="tel" placeholder="Phone number" required>
+      <input id="lPass" type="password" placeholder="Password" required>
+      <button class="btn">Login</button>
+    </form>
+
+    <form id="fSignup" hidden>
+      <input id="sFirst" placeholder="First name" required>
+      <input id="sLast" placeholder="Last name" required>
+      <input id="sPhone" type="tel" placeholder="Phone number" required>
+      <input id="sMail" type="email" placeholder="Gmail address" required>
+      <input id="sPass" type="password" minlength="6" placeholder="Password (min 6)" required>
+      <button class="btn">Send OTP to Gmail</button>
+    </form>
+
+    <form id="fOtp" hidden>
+      <p class="hint">OTP পাঠানো হয়েছে: <b id="otpMail"></b></p>
+      <input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" required>
+      <button class="btn">Verify &amp; create account</button>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<main id="app" hidden>
+  <aside id="side">
+    <header>
+      <div class="me"><span id="meAv" class="av"></span><b id="meName"></b></div>
+      <div class="tools">
+        <button id="btnPrem" title="Premium">⭐</button>
+        <button id="btnNew" title="New group">＋</button>
+        <button id="btnOut" title="Logout">⏻</button>
+      </div>
+    </header>
+    <input id="search" placeholder="Search">
+    <nav id="tabs">
+      <button data-t="chat" class="on">Chats</button>
+      <button data-t="channel">Channels</button>
+      <button data-t="group">Groups</button>
+      <button data-t="archive">Archive</button>
+    </nav>
+    <ul id="list"></ul>
+  </aside>
+
+  <section id="chat">
+    <div id="empty">একটি চ্যাট বেছে নিন</div>
+    <div id="pane" hidden>
+      <header>
+        <button id="back">←</button>
+        <span id="cAv" class="av"></span>
+        <div class="grow"><b id="cName"></b><small id="cSub"></small></div>
+        <button id="btnAudio" title="Audio call">📞</button>
+        <button id="btnVideo" title="Video call">🎥</button>
+        <button id="btnArch" title="Archive">🗄</button>
+      </header>
+      <div id="msgs"></div>
+      <form id="send"><input id="msgIn" placeholder="Message" autocomplete="off"><button class="btn">Send</button></form>
+    </div>
+  </section>
+</main>
+
+<!-- CALL -->
+<div id="call" hidden>
+  <video id="vid" autoplay muted playsinline></video>
+  <div class="callInfo"><span id="callAv" class="av big"></span><h2 id="callName"></h2><p id="callState"></p></div>
+  <div class="callBtns"><button id="mute">🎤</button><button id="end" class="red">✖</button></div>
+</div>
+
+<!-- PREMIUM -->
+<div id="prem" class="modal" hidden>
+  <div class="card">
+    <h2>⭐ TeleChat Premium</h2>
+    <ul class="perks"><li>Unlimited groups</li><li>Premium badge</li><li>Priority support</li></ul>
+    <div class="plans">
+      <button class="plan" data-p="Monthly">Monthly<b>$4.99</b></button>
+      <button class="plan" data-p="Yearly">Yearly<b>$39.99</b></button>
+    </div>
+    <button id="premClose" class="ghost">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
